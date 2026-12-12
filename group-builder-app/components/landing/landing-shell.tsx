@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
 import "./landing.css";
 
-type Member = { name: string; g: "m" | "f"; flag?: boolean };
+type Member = { name: string; g: "m" | "f" | "you"; flag?: boolean };
+type Group = { label: string; leader: string; tilt: string; members: Member[] };
 
-// Sample board shown on the landing page. Names are placeholders.
-const sampleGroups: Array<{ label: string; leader: string; tilt: string; members: Member[] }> = [
+export type LandingVariant = "login" | "register" | "join";
+
+// Sample boards shown beside each form. Names are placeholders.
+const filledGroups: Group[] = [
   {
     label: "Group 1",
     leader: "Kuya Migs",
@@ -39,9 +42,68 @@ const sampleGroups: Array<{ label: string; leader: string; tilt: string; members
   },
 ];
 
-export function LandingShell({ children }: { children: ReactNode }) {
+const emptyGroups: Group[] = [
+  {
+    label: "Group 1",
+    leader: "Kuya Migs",
+    tilt: "-2deg",
+    members: [{ name: "Bea", g: "f" }, { name: "Paolo", g: "m" }],
+  },
+  { label: "Group 2", leader: "Ate Joy", tilt: "1.5deg", members: [{ name: "Gab", g: "m" }] },
+  { label: "Group 3", leader: "leader?", tilt: "-1deg", members: [] },
+];
+
+const joinGroups: Group[] = filledGroups.map((g, i) =>
+  i === 2
+    ? { ...g, members: [...g.members, { name: "You", g: "you" }] }
+    : { ...g, members: g.members.map((m) => ({ ...m, flag: false })) },
+);
+
+const content: Record<LandingVariant, {
+  headline: [string, string, string];
+  body: string;
+  groups: Group[];
+  note: [string, string];
+  steps: [string, string, string];
+}> = {
+  login: {
+    headline: ["Everyone gets a group. ", "Nobody", " gets left out."],
+    body:
+      "Sort your encounter list into balanced groups and rooms. Friends who signed up together get split up on purpose, so every participant ends the weekend knowing someone new.",
+    groups: filledGroups,
+    note: ["Sam & Lia came together.", "Moving Sam to Group 3"],
+    steps: ["Build the masterlist", "Form the groups", "Assign the rooms"],
+  },
+  register: {
+    headline: ["Start a ", "fresh", " board for your community."],
+    body:
+      "Register your ministry or community once. Your service team works from the same masterlist, groups and rooms, on any device, even when the retreat house wifi drops.",
+    groups: emptyGroups,
+    note: ["Start with empty sheets.", "Fill them from your masterlist"],
+    steps: ["Name your community", "Invite your service team", "Set up your first event"],
+  },
+  join: {
+    headline: ["Your team already saved you a ", "seat", "."],
+    body:
+      "Get your organization's slug from your admin, make your account, and you'll see the same groups and rooms the rest of the service team is working on.",
+    groups: joinGroups,
+    note: ["That's you.", "Welcome to the team"],
+    steps: ["Get the slug from your admin", "Make your account", "Start grouping"],
+  },
+};
+
+export function LandingShell({
+  variant = "login",
+  children,
+}: {
+  variant?: LandingVariant;
+  children: ReactNode;
+}) {
+  const c = content[variant];
+  const [before, mark, after] = c.headline;
+
   return (
-    <main className="landing">
+    <main className={`landing landing-${variant}`}>
       <section className="landing-story" aria-labelledby="landing-headline">
         <p className="landing-kicker">
           <span>Youth Encounter</span>
@@ -51,28 +113,24 @@ export function LandingShell({ children }: { children: ReactNode }) {
 
         <div className="landing-copy">
           <h1 id="landing-headline">
-            Everyone gets a group.{" "}
+            {before}
             <span className="landing-underline">
-              Nobody
+              {mark}
               <svg viewBox="0 0 220 18" preserveAspectRatio="none" aria-hidden="true">
                 <path d="M3 12 C 50 4, 110 3, 217 9" />
               </svg>
-            </span>{" "}
-            gets left out.
+            </span>
+            {after}
           </h1>
-          <p>
-            Sort your encounter list into balanced groups and rooms. Friends who
-            signed up together get split up on purpose, so every participant ends
-            the weekend knowing someone new.
-          </p>
+          <p>{c.body}</p>
         </div>
 
-        <SampleBoard />
+        <SampleBoard groups={c.groups} note={c.note} />
 
         <ol className="landing-steps">
-          <li><b>01</b> Build the masterlist</li>
-          <li><b>02</b> Form the groups</li>
-          <li><b>03</b> Assign the rooms</li>
+          {c.steps.map((step, i) => (
+            <li key={step}><b>0{i + 1}</b> {step}</li>
+          ))}
         </ol>
 
         <p className="landing-footnote">
@@ -85,10 +143,10 @@ export function LandingShell({ children }: { children: ReactNode }) {
   );
 }
 
-function SampleBoard() {
+function SampleBoard({ groups, note }: { groups: Group[]; note: [string, string] }) {
   return (
     <div className="landing-board" aria-hidden="true">
-      {sampleGroups.map((group, i) => (
+      {groups.map((group, i) => (
         <div
           className="landing-sheet"
           key={group.label}
@@ -101,20 +159,25 @@ function SampleBoard() {
           </header>
           <ul>
             {group.members.map((m) => (
-              <li key={m.name} className={m.flag ? "is-flagged" : undefined}>
-                <i className={m.g === "m" ? "dot-m" : "dot-f"} />
+              <li
+                key={m.name}
+                className={m.flag ? "is-flagged" : m.g === "you" ? "is-you" : undefined}
+              >
+                <i className={`dot-${m.g}`} />
                 {m.name}
               </li>
             ))}
-            {group.members.length < 4 && <li className="landing-slot">open slot</li>}
+            {Array.from({ length: Math.max(0, 4 - group.members.length) }, (_, k) => (
+              <li className="landing-slot" key={`slot-${k}`}>open slot</li>
+            ))}
           </ul>
         </div>
       ))}
 
       <p className="landing-note">
-        Sam &amp; Lia came together.
+        {note[0]}
         <br />
-        Moving Sam to Group 3
+        {note[1]}
         <svg viewBox="0 0 60 40" aria-hidden="true">
           <path d="M4 6 C 22 6, 40 14, 52 32" />
           <path d="M44 30 L 52 33 L 54 24" />

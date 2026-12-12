@@ -1,8 +1,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap");
 
 /*
- * Landing (login) page.
- * Scoped to .landing so register/join keep their existing auth styles.
+ * Landing, register and join pages (signed-out screens).
+ * Scoped to .landing.
  * Colors come from styles/theme.css tokens: navy sidebar, brand blue,
  * and the male/female indicator colors used across the app.
  */
@@ -173,6 +173,14 @@
 
 .landing-sheet .dot-m { background: var(--color-male); }
 .landing-sheet .dot-f { background: var(--color-female); }
+.landing-sheet .dot-you { background: var(--color-primary); }
+
+.landing-sheet li.is-you {
+  border: 1.5px solid var(--color-primary);
+  background: #eff6ff;
+  color: var(--color-primary-hover);
+  font-weight: 800;
+}
 
 .landing-sheet li.is-flagged {
   border-color: var(--color-female);
@@ -252,6 +260,11 @@
   padding: clamp(28px, 4vw, 64px);
   background: #ffffff;
   color: #0f172a;
+}
+
+.landing-register .landing-form,
+.landing-join .landing-form {
+  align-items: start;
 }
 
 .landing-form .auth-card {
