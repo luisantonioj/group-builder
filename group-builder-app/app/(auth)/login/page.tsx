@@ -5,7 +5,8 @@ import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Building2, Lock, Mail } from "lucide-react";
-import { AuthLogo, AuthShell } from "@/components/auth/auth-shell";
+import { AuthLogo } from "@/components/auth/auth-shell";
+import { LandingShell } from "@/components/landing/landing-shell";
 
 function LoginForm() {
   const router = useRouter();
@@ -79,7 +80,7 @@ function LoginForm() {
   }
 
   return (
-    <AuthShell variant="login">
+    <LandingShell>
       <div className="auth-card">
         <div className="auth-card-header">
           <AuthLogo />
@@ -188,7 +189,7 @@ function LoginForm() {
           </button>
         )}
       </div>
-    </AuthShell>
+    </LandingShell>
   );
 }
 
