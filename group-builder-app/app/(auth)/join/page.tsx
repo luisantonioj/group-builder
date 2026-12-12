@@ -4,7 +4,8 @@ import { Suspense, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Building2, Lock, Mail, UserRound } from "lucide-react";
-import { AuthLogo, AuthShell } from "@/components/auth/auth-shell";
+import { AuthLogo } from "@/components/auth/auth-shell";
+import { LandingShell } from "@/components/landing/landing-shell";
 
 function JoinForm() {
   const router = useRouter();
@@ -41,12 +42,12 @@ function JoinForm() {
   }
 
   return (
-    <AuthShell variant="join">
+    <LandingShell variant="join">
       <div className="auth-card">
         <div className="auth-card-header">
           <AuthLogo />
-          <h2 className="auth-card-title">Join an Organization</h2>
-          <p className="auth-card-subtitle">Group Builder / Create your account</p>
+          <h2 className="auth-card-title">Join your team</h2>
+          <p className="auth-card-subtitle">Create an account in an existing organization</p>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
@@ -146,7 +147,7 @@ function JoinForm() {
           </p>
         </div>
       </div>
-    </AuthShell>
+    </LandingShell>
   );
 }
 

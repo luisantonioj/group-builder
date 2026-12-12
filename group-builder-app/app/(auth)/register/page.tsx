@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowRight, Building2, Lock, Mail, UserRound } from "lucide-react";
-import { AuthLogo, AuthShell } from "@/components/auth/auth-shell";
+import { AuthLogo } from "@/components/auth/auth-shell";
+import { LandingShell } from "@/components/landing/landing-shell";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -47,12 +48,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthShell variant="register">
+    <LandingShell variant="register">
       <div className="auth-card">
         <div className="auth-card-header">
           <AuthLogo />
-          <h2 className="auth-card-title">Register Organization</h2>
-          <p className="auth-card-subtitle">Group Builder / New Organization Setup</p>
+          <h2 className="auth-card-title">Register your organization</h2>
+          <p className="auth-card-subtitle">You will be its first admin</p>
         </div>
 
         <form onSubmit={handleSubmit} className="auth-form">
@@ -164,6 +165,6 @@ export default function RegisterPage() {
           </p>
         </div>
       </div>
-    </AuthShell>
+    </LandingShell>
   );
 }

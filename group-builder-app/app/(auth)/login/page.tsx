@@ -80,7 +80,7 @@ function LoginForm() {
   }
 
   return (
-    <LandingShell>
+    <LandingShell variant="login">
       <div className="auth-card">
         <div className="auth-card-header">
           <AuthLogo />
