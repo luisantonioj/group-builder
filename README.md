@@ -154,6 +154,7 @@ group-builder/
 │   ├── public/             # Static assets, icons, PWA manifest
 │   ├── styles/             # Theme styles
 │   └── types/              # Shared TypeScript types
+├── LICENSE
 └── README.md
 ```
 
@@ -185,7 +186,7 @@ The app is set up for [Vercel](https://vercel.com/) with a Neon PostgreSQL datab
 
 ## License
 
-No license has been chosen yet, so all rights are reserved by the author. Contact the maintainer before reusing this code.
+This project is licensed under the [MIT License](LICENSE).
 
 ## Acknowledgements
 
